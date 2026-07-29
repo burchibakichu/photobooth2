@@ -54,9 +54,22 @@ class RoomConnection {
     return new Promise((resolve, reject) => {
       const peerId = 'sb-' + this.roomCode;
 
-      this.peer = new Peer(peerId, {
-        debug: 0 // silent
-      });
+      const peerConfig = {
+        config: {
+          iceServers: [
+            { urls: 'stun:stun.l.google.com:19302' },
+            { urls: 'stun:stun1.l.google.com:19302' },
+            { urls: 'stun:stun2.l.google.com:19302' },
+            { urls: 'stun:stun3.l.google.com:19302' },
+            { urls: 'turn:openrelay.metered.ca:80', username: 'openrelay', credential: 'openrelay' },
+            { urls: 'turn:openrelay.metered.ca:443', username: 'openrelay', credential: 'openrelay' },
+            { urls: 'turn:openrelay.metered.ca:443?transport=tcp', username: 'openrelay', credential: 'openrelay' }
+          ]
+        },
+        debug: 0
+      };
+
+      this.peer = new Peer(peerId, peerConfig);
 
       this.peer.on('open', () => {
         console.log('[Host] Peer open, room code:', this.roomCode);
@@ -124,9 +137,22 @@ class RoomConnection {
     this.roomCode = roomCode.toUpperCase();
 
     return new Promise((resolve, reject) => {
-      this.peer = new Peer(undefined, {
+      const peerConfig = {
+        config: {
+          iceServers: [
+            { urls: 'stun:stun.l.google.com:19302' },
+            { urls: 'stun:stun1.l.google.com:19302' },
+            { urls: 'stun:stun2.l.google.com:19302' },
+            { urls: 'stun:stun3.l.google.com:19302' },
+            { urls: 'turn:openrelay.metered.ca:80', username: 'openrelay', credential: 'openrelay' },
+            { urls: 'turn:openrelay.metered.ca:443', username: 'openrelay', credential: 'openrelay' },
+            { urls: 'turn:openrelay.metered.ca:443?transport=tcp', username: 'openrelay', credential: 'openrelay' }
+          ]
+        },
         debug: 0
-      });
+      };
+
+      this.peer = new Peer(undefined, peerConfig);
 
       // Timeout if connection takes too long
       const timeout = setTimeout(() => {
