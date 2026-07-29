@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapTogether — Take Photos Together, From Anywhere</title>
+  <meta name="description" content="An online photobooth for long-distance couples. Create a room, connect with your partner, and take beautiful photo strips together — all from your browser.">
+  <meta name="theme-color" content="#0a0608">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💕</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       Background Decorations
+       ============================================================ -->
+  <div class="bg-decor">
+    <div class="floating-heart" style="--x: 5%;  --delay: 0s;   --duration: 22s; --size: 16px;">♥</div>
+    <div class="floating-heart" style="--x: 15%; --delay: 4s;   --duration: 18s; --size: 22px;">♥</div>
+    <div class="floating-heart" style="--x: 28%; --delay: 8s;   --duration: 25s; --size: 14px;">♥</div>
+    <div class="floating-heart" style="--x: 42%; --delay: 2s;   --duration: 20s; --size: 18px;">♥</div>
+    <div class="floating-heart" style="--x: 58%; --delay: 6s;   --duration: 24s; --size: 20px;">♥</div>
+    <div class="floating-heart" style="--x: 72%; --delay: 10s;  --duration: 19s; --size: 15px;">♥</div>
+    <div class="floating-heart" style="--x: 85%; --delay: 3s;   --duration: 23s; --size: 24px;">♥</div>
+    <div class="floating-heart" style="--x: 93%; --delay: 7s;   --duration: 21s; --size: 17px;">♥</div>
+    <div class="floating-heart" style="--x: 35%; --delay: 12s;  --duration: 26s; --size: 12px;">♥</div>
+    <div class="floating-heart" style="--x: 65%; --delay: 14s;  --duration: 17s; --size: 19px;">♥</div>
+  </div>
+
+  <!-- Ambient glow blobs -->
+  <div class="bg-glow bg-glow--1"></div>
+  <div class="bg-glow bg-glow--2"></div>
+
+
+  <!-- ============================================================
+       VIEW 1 — Landing Page
+       ============================================================ -->
+  <main id="landing-view" class="view active">
+    <div class="landing-container">
+
+      <!-- Hero -->
+      <div class="hero">
+        <h1 class="logo">SnapTogether</h1>
+        <p class="tagline">Take photos together, from anywhere 💕</p>
+      </div>
+
+      <!-- Action Cards -->
+      <div class="cards-row">
+
+        <!-- Create Room Card -->
+        <div class="glass-card" id="card-create">
+          <span class="card-icon">📷</span>
+          <h2>Create a Room</h2>
+          <p>Start a new photobooth session and invite your partner to join</p>
+          <button class="btn btn-primary" id="btn-create">Create Room</button>
+        </div>
+
+        <!-- Join Room Card -->
+        <div class="glass-card" id="card-join">
+          <span class="card-icon">🔗</span>
+          <h2>Join a Room</h2>
+          <p>Enter the 6-character room code your partner shared with you</p>
+          <input
+            type="text"
+            class="input-code"
+            id="input-code"
+            placeholder="Room code"
+            maxlength="6"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button class="btn btn-secondary" id="btn-join">Join Room</button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ============================================================
+       VIEW 2 — Room Lobby
+       ============================================================ -->
+  <section id="lobby-view" class="view">
+    <button class="btn-back" id="btn-back-lobby">← Back</button>
+
+    <div class="lobby-container">
+      <div class="lobby-content">
+
+        <!-- Local camera preview -->
+        <div class="video-preview-wrapper">
+          <video id="local-preview" autoplay playsinline muted></video>
+          <div class="video-label">You</div>
+        </div>
+
+        <!-- Room info -->
+        <div class="room-info">
+          <p class="room-label">Your Room Code</p>
+          <div class="room-code-chars" id="room-code-display"></div>
+          <button class="btn btn-copy" id="btn-copy">📋 Copy Code</button>
+          <div class="status" id="connection-status">
+            <span class="pulse-dot" id="status-dot"></span>
+            <span id="status-text">Waiting for partner...</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       VIEW 3 — Photobooth Session
+       ============================================================ -->
+  <section id="booth-view" class="view">
+    <div class="booth-container">
+
+      <!-- Two camera feeds side by side -->
+      <div class="videos-row">
+        <div class="video-frame video-frame--local">
+          <video id="local-video" autoplay playsinline muted></video>
+          <div class="video-label">You</div>
+        </div>
+
+        <span class="videos-heart">♥</span>
+
+        <div class="video-frame video-frame--remote">
+          <video id="remote-video" autoplay playsinline></video>
+          <div class="video-label">Partner ♥</div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="booth-controls">
+        <div id="frame-progress" class="frame-progress"></div>
+        <button class="btn btn-capture" id="btn-capture">
+          <span class="capture-icon">📸</span>
+          Take Photos
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Countdown Overlay -->
+    <div id="countdown-overlay" class="countdown-overlay hidden">
+      <div id="countdown-number" class="countdown-number">3</div>
+    </div>
+
+    <!-- Flash Effect -->
+    <div id="flash-overlay" class="flash-overlay hidden"></div>
+  </section>
+
+
+  <!-- ============================================================
+       VIEW 4 — Photo Strip Result
+       ============================================================ -->
+  <section id="result-view" class="view">
+    <div class="result-container">
+
+      <h2 class="result-title">Your Photo Strip 💕</h2>
+
+      <div class="strip-wrapper" id="strip-wrapper">
+        <canvas id="strip-canvas"></canvas>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary" id="btn-download">
+          💾 Download
+        </button>
+        <button class="btn btn-secondary" id="btn-retake">
+          📷 Take More
+        </button>
+        <button class="btn btn-ghost" id="btn-new-room">
+          🏠 New Room
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       Toast Notification Container
+       ============================================================ -->
+  <div id="toast-container" class="toast-container"></div>
+
+
+  <!-- ============================================================
+       Scripts
+       ============================================================ -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="connection.js"></script>
+  <script src="photobooth.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
