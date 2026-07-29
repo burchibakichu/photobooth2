@@ -138,6 +138,10 @@
   function attachStream(videoEl, stream) {
     if (videoEl && stream) {
       videoEl.srcObject = stream;
+      // Explicitly play the video to avoid mobile browser autoplay blocking
+      videoEl.play().catch(err => {
+        console.warn('Video play blocked by browser:', err);
+      });
     }
   }
 
