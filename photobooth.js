@@ -86,13 +86,16 @@ class PhotoBooth {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
 
-    // Each frame: two videos side-by-side
-    const frameW = 640;
-    const frameH = 240;
+    // Each frame: two videos side-by-side (High Resolution 1280x480)
+    const frameW = 1280;
+    const frameH = 480;
     canvas.width = frameW;
     canvas.height = frameH;
 
     const halfW = frameW / 2;
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
 
     // Fill black background (in case a video isn't rendering)
     ctx.fillStyle = '#1a0e14';
@@ -115,8 +118,8 @@ class PhotoBooth {
     }
 
     // Subtle divider line between the two halves
-    ctx.fillStyle = 'rgba(255, 200, 220, 0.15)';
-    ctx.fillRect(halfW - 1, 0, 2, frameH);
+    ctx.fillStyle = 'rgba(255, 200, 220, 0.2)';
+    ctx.fillRect(halfW - 2, 0, 4, frameH);
 
     return canvas;
   }
@@ -124,8 +127,8 @@ class PhotoBooth {
   /* ---------- Draw Video with Cover Fit ---------- */
 
   _drawVideoCover(ctx, video, x, y, w, h) {
-    const vw = video.videoWidth || 640;
-    const vh = video.videoHeight || 480;
+    const vw = video.videoWidth || 1280;
+    const vh = video.videoHeight || 720;
     const videoRatio = vw / vh;
     const targetRatio = w / h;
 
@@ -153,19 +156,22 @@ class PhotoBooth {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
 
-    // Layout constants
-    const padding = 28;
-    const photoW = 640;
-    const photoH = 240;
-    const photoGap = 16;
-    const photoRadius = 10;
-    const bottomArea = 90;
+    // Layout constants for high resolution strip
+    const padding = 48;
+    const photoW = 1280;
+    const photoH = 480;
+    const photoGap = 28;
+    const photoRadius = 18;
+    const bottomArea = 150;
 
     const totalW = photoW + padding * 2;
     const totalH = padding + (photoH + photoGap) * this.totalFrames - photoGap + bottomArea + padding;
 
     canvas.width = totalW;
     canvas.height = totalH;
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
 
     // Background — soft pink gradient (like a real printed strip)
     const bgGrad = ctx.createLinearGradient(0, 0, 0, totalH);
@@ -176,11 +182,11 @@ class PhotoBooth {
     ctx.fillRect(0, 0, totalW, totalH);
 
     // Subtle texture — dots pattern
-    ctx.fillStyle = 'rgba(232, 114, 154, 0.03)';
-    for (let dx = 0; dx < totalW; dx += 12) {
-      for (let dy = 0; dy < totalH; dy += 12) {
+    ctx.fillStyle = 'rgba(232, 114, 154, 0.035)';
+    for (let dx = 0; dx < totalW; dx += 20) {
+      for (let dy = 0; dy < totalH; dy += 20) {
         ctx.beginPath();
-        ctx.arc(dx, dy, 1, 0, Math.PI * 2);
+        ctx.arc(dx, dy, 2, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -192,8 +198,8 @@ class PhotoBooth {
 
       // Shadow under photo
       ctx.shadowColor = 'rgba(180, 80, 120, 0.12)';
-      ctx.shadowBlur = 12;
-      ctx.shadowOffsetY = 4;
+      ctx.shadowBlur = 20;
+      ctx.shadowOffsetY = 6;
 
       // Rounded clip for photo
       ctx.save();
@@ -209,20 +215,20 @@ class PhotoBooth {
     }
 
     // Decorative hearts between photos
-    ctx.font = '14px serif';
+    ctx.font = '24px serif';
     ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(232, 114, 154, 0.25)';
+    ctx.fillStyle = 'rgba(232, 114, 154, 0.3)';
     for (let i = 0; i < this.frames.length - 1; i++) {
       const y = padding + (i + 1) * (photoH + photoGap) - photoGap / 2;
-      ctx.fillText('♥', totalW / 2, y + 5);
+      ctx.fillText('♥', totalW / 2, y + 8);
     }
 
     // Bottom branding area
-    const brandY = totalH - bottomArea / 2 - padding / 2;
+    const brandY = totalH - bottomArea / 2 - padding / 3;
 
     // Brand text
     ctx.fillStyle = '#d4647a';
-    ctx.font = '600 18px "Outfit", sans-serif';
+    ctx.font = '600 32px "Outfit", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('♥ SnapTogether', totalW / 2, brandY);
 
@@ -234,8 +240,8 @@ class PhotoBooth {
       day: 'numeric'
     });
     ctx.fillStyle = '#c4899e';
-    ctx.font = '400 13px "Inter", sans-serif';
-    ctx.fillText(dateStr, totalW / 2, brandY + 22);
+    ctx.font = '400 22px "Inter", sans-serif';
+    ctx.fillText(dateStr, totalW / 2, brandY + 36);
 
     return canvas;
   }
