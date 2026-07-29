@@ -34,8 +34,10 @@
   const btnBackLobby     = $('#btn-back-lobby');
 
   // Booth
-  const localVideo       = $('#local-video');
-  const remoteVideo      = $('#remote-video');
+  const videoLeft        = $('#video-left');
+  const videoRight       = $('#video-right');
+  const labelLeft        = $('#label-left');
+  const labelRight       = $('#label-right');
   const btnCapture       = $('#btn-capture');
   const countdownOverlay = $('#countdown-overlay');
   const countdownNumber  = $('#countdown-number');
@@ -156,6 +158,22 @@
     }
   }
 
+  function setupBoothStreams(remoteStream) {
+    if (connection && connection.isHost) {
+      // Host on Left, Guest on Right
+      attachStream(videoLeft, localStream);
+      attachStream(videoRight, remoteStream);
+      if (labelLeft) labelLeft.textContent = 'You (Host) ♥';
+      if (labelRight) labelRight.textContent = 'Partner ♥';
+    } else {
+      // Guest: Host on Left (remoteStream), Guest on Right (localStream)
+      attachStream(videoLeft, remoteStream);
+      attachStream(videoRight, localStream);
+      if (labelLeft) labelLeft.textContent = 'Partner (Host) ♥';
+      if (labelRight) labelRight.textContent = 'You ♥';
+    }
+  }
+
   /* ==========================================================
      Create Room
      ========================================================== */
@@ -177,8 +195,7 @@
       });
 
       connection.on('remoteStream', (stream) => {
-        attachStream(localVideo, localStream);
-        attachStream(remoteVideo, stream);
+        setupBoothStreams(stream);
         showView('booth');
       });
 
@@ -242,8 +259,7 @@
       });
 
       connection.on('remoteStream', (stream) => {
-        attachStream(localVideo, localStream);
-        attachStream(remoteVideo, stream);
+        setupBoothStreams(stream);
         showToast('Connected! 💕', 'success');
         showView('booth');
       });
@@ -314,7 +330,7 @@
       connection.send({ type: 'start-capture' });
     }
 
-    booth = new PhotoBooth(localVideo, remoteVideo);
+    booth = new PhotoBooth(videoLeft, videoRight);
 
     booth.onCountdown = (count) => {
       if (count > 0) {

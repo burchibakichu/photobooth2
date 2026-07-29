@@ -5,16 +5,16 @@
 
 class PhotoBooth {
   /**
-   * @param {HTMLVideoElement} localVideo  — The local (mirrored) camera feed
-   * @param {HTMLVideoElement} remoteVideo — The remote partner's camera feed
+   * @param {HTMLVideoElement} leftVideo  — Left video element (Host)
+   * @param {HTMLVideoElement} rightVideo — Right video element (Guest)
    * @param {Object} options
    * @param {number} options.totalFrames — Number of photos in the strip (default 4)
    * @param {number} options.countdownFrom — Countdown start number (default 3)
    * @param {number} options.delayBetween — Ms pause between shots (default 2000)
    */
-  constructor(localVideo, remoteVideo, options = {}) {
-    this.localVideo = localVideo;
-    this.remoteVideo = remoteVideo;
+  constructor(leftVideo, rightVideo, options = {}) {
+    this.leftVideo = leftVideo;
+    this.rightVideo = rightVideo;
     this.totalFrames = options.totalFrames || 4;
     this.countdownFrom = options.countdownFrom || 3;
     this.delayBetween = options.delayBetween || 2000;
@@ -98,18 +98,20 @@ class PhotoBooth {
     ctx.fillStyle = '#1a0e14';
     ctx.fillRect(0, 0, frameW, frameH);
 
-    // Draw LOCAL video on the LEFT side — mirrored (so user sees natural pose)
-    if (this.localVideo && this.localVideo.readyState >= 2) {
+    // Draw LEFT video (Host) on left half — mirrored
+    if (this.leftVideo && this.leftVideo.readyState >= 2) {
       ctx.save();
-      ctx.translate(halfW, 0);
       ctx.scale(-1, 1);
-      this._drawVideoCover(ctx, this.localVideo, 0, 0, halfW, frameH);
+      this._drawVideoCover(ctx, this.leftVideo, -halfW, 0, halfW, frameH);
       ctx.restore();
     }
 
-    // Draw REMOTE video on the RIGHT side — normal
-    if (this.remoteVideo && this.remoteVideo.readyState >= 2) {
-      this._drawVideoCover(ctx, this.remoteVideo, halfW, 0, halfW, frameH);
+    // Draw RIGHT video (Guest) on right half — mirrored
+    if (this.rightVideo && this.rightVideo.readyState >= 2) {
+      ctx.save();
+      ctx.scale(-1, 1);
+      this._drawVideoCover(ctx, this.rightVideo, -frameW, 0, halfW, frameH);
+      ctx.restore();
     }
 
     // Subtle divider line between the two halves

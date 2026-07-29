@@ -125,16 +125,16 @@
 
       <!-- Two camera feeds side by side -->
       <div class="videos-row">
-        <div class="video-frame video-frame--local">
-          <video id="local-video" autoplay playsinline muted></video>
-          <div class="video-label">You</div>
+        <div class="video-frame video-frame--left">
+          <video id="video-left" autoplay playsinline muted></video>
+          <div class="video-label" id="label-left">Host</div>
         </div>
 
         <span class="videos-heart">♥</span>
 
-        <div class="video-frame video-frame--remote">
-          <video id="remote-video" autoplay playsinline muted></video>
-          <div class="video-label">Partner ♥</div>
+        <div class="video-frame video-frame--right">
+          <video id="video-right" autoplay playsinline muted></video>
+          <div class="video-label" id="label-right">Guest ♥</div>
         </div>
       </div>
 
