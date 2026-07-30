@@ -121,7 +121,11 @@
           height: { ideal: 720 },
           facingMode: 'user',
         },
-        audio: true,
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+        },
       });
       return localStream;
     } catch (err) {
