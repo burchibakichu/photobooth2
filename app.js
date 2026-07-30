@@ -121,7 +121,7 @@
           height: { ideal: 720 },
           facingMode: 'user',
         },
-        audio: false,
+        audio: true,
       });
       return localStream;
     } catch (err) {
@@ -163,12 +163,16 @@
       // Host on Left, Guest on Right
       attachStream(videoLeft, localStream);
       attachStream(videoRight, remoteStream);
+      videoLeft.muted = true;        // Keep local muted (avoid echo)
+      videoRight.muted = false;      // Unmute partner's audio
       if (labelLeft) labelLeft.textContent = 'You (Host) ♥';
       if (labelRight) labelRight.textContent = 'Partner ♥';
     } else {
       // Guest: Host on Left (remoteStream), Guest on Right (localStream)
       attachStream(videoLeft, remoteStream);
       attachStream(videoRight, localStream);
+      videoLeft.muted = false;       // Unmute partner's audio
+      videoRight.muted = true;       // Keep local muted (avoid echo)
       if (labelLeft) labelLeft.textContent = 'Partner (Host) ♥';
       if (labelRight) labelRight.textContent = 'You ♥';
     }
